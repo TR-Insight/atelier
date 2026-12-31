@@ -1,0 +1,32 @@
+{
+  "name": "atelier-configuration",
+  "version": "1.0.0",
+  "description": "Configuration Windows non officielle pour les conversations de code",
+  "private": true,
+  "license": "MIT",
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@electron/asar": "4.3.4",
+    "@pnpm/exe.win32-x64": "12.31.0",
+    "node-win-x64": "26.15.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "oxlint": "1.100.0",
+    "typescript": "7.1.2"
+  },
+  "scripts": {
+    "lint": "oxlint --deny-warnings src tests",
+    "typecheck": "tsc --noEmit",
+    "test": "node --no-warnings --test tests/*.test.mts",
+    "check": "npm run lint && npm run typecheck && npm test"
+  }
+}
