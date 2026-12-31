@@ -1,9 +1,9 @@
 {
   "revision": "94365f1acc36a90cb04ddf3430b3b38ed7572b57",
   "version": "0.1.18",
-  "files": 209,
-  "manifest": "df0379f2e8e7a5ba6648c465a4c3dd15ea49f5f797f0c8d48eb19c71a4497401",
-  "patch": "fb8b65fa69bdacba961838bcec5fe37a32c3ac56bd4921de4edba886169223fa",
+  "files": 409,
+  "manifest": "e310e49fd770910c3c82617f006c660bdfd9d4526ccdc3e98b8b6541916e3184",
+  "patch": "a22b7785bea34ee0978e58ff19cd7da2e33f933347866f2f0dc6e5d0501c411e",
   "binaries": {
     "apps/web/src/speech/tinyAsr/vendor/tinyasr-relaxed.wasm": "02f5b68c069a71596817992adfdfeb1657e979b39fdb9463c48ecbef7acf1e1d",
     "apps/web/src/speech/tinyAsr/vendor/tinyasr.wasm": "feaf674f85b66ff80243397f3c10f103d5eef92ffae277490601ea45af2eb0e7"

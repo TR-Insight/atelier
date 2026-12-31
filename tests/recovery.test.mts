@@ -23,6 +23,7 @@ import {
   digest,
   executable,
   inspect,
+  json,
   nativeSignature,
   recycleWork,
   switchMode,
@@ -76,6 +77,25 @@ test("cleans owned builds with long paths and pnpm links without following them"
   assert.throws(() => recycleStage(store, installer.name));
   recycleWork(store.root, installer.dir);
   assert.equal(existsSync(installer.dir), false);
+});
+
+test("removes the private pnpm project link and rejects links to different projects", () => {
+  const store = fixture("project-link");
+  const { dir, name } = stageNames(store);
+  const projects = join(dir, "compilation", "AppData", "Local", "pnpm", "store", "v11", "projects");
+  const project = join(dir, "src");
+  const unrelated = join(store.layout.home, "Documents");
+  put(join(project, "owned"), "temporary");
+  put(join(unrelated, "witness"), "preserve");
+  mkdirSync(projects, { recursive: true });
+  const link = join(projects, "a".repeat(32));
+  symlinkSync(unrelated, link, "junction");
+  assert.throws(() => recycleStage(store, name), /lien de travail/);
+  unlinkSync(link);
+  symlinkSync(project, link, "junction");
+  recycleStage(store, name);
+  assert.equal(existsSync(dir), false);
+  assert.equal(readFileSync(join(unrelated, "witness"), "utf8"), "preserve");
 });
 
 test("rechecks a busy pnpm entry and its directory before retrying cleanup", (t) => {
@@ -575,8 +595,8 @@ test("repeated recovery preserves concurrent deletions and edits matching an unp
   }
 });
 
-test("replays the initial settings snapshot and refuses missing or altered templates", () => {
-  const store = fixture("edition 'A & B' ($demo)");
+function initialPreferences(name: string, duration?: number) {
+  const store = fixture(name);
   const { layout } = store;
   const source = join(store.kit, "base", "personal", "melvyn");
   put(join(layout.preferences, "environment-id"), "demo-atelier");
@@ -584,7 +604,13 @@ test("replays the initial settings snapshot and refuses missing or altered templ
   put(preferences, '{"defaultTheme":"previous"}');
   const theme = join("themes", "claude-code.json");
   put(join(layout.preferences, theme), '{"name":"previous"}');
-  put(join(source, "settings", "client-settings.json"), "{}");
+  put(join(source, "settings", "client-settings.json"), '{"panelAnimationDurationMs":200}');
+  if (duration !== undefined) {
+    put(
+      join(layout.preferences, "client-settings.json"),
+      JSON.stringify({ panelAnimationDurationMs: duration, unrelated: true }),
+    );
+  }
   put(join(source, "settings", "settings.json"), '{"defaultTheme":"atelier","favorites":[]}');
   put(
     join(source, theme),
@@ -598,6 +624,35 @@ test("replays the initial settings snapshot and refuses missing or altered templ
     "- t3_project_list t3_thread_launch t3_thread_list t3_thread_send t3_thread_read t3_thread_wait",
   );
   preparePreferences(store, stageNames(store).dir);
+  return { store, layout, preferences, theme };
+}
+
+test("snapshots zero and positive panel durations without overwriting existing preferences", () => {
+  for (const duration of [0, 200, 320]) {
+    const { layout } = initialPreferences("motion-" + duration, duration);
+    const client = "client-settings.json";
+    assert.deepEqual(json(join(layout.vault, "original", client)), {
+      panelAnimationDurationMs: duration,
+    });
+    assert.deepEqual(json(join(layout.vault, "custom", client)), {
+      panelAnimationDurationMs: duration || 200,
+      sendShortcut: "enter",
+      showSkillsInSlashMenu: true,
+      threadDetailsItems: {},
+    });
+    assert.deepEqual(json(join(layout.preferences, client)), {
+      panelAnimationDurationMs: duration,
+      unrelated: true,
+    });
+  }
+});
+
+test("replays the initial settings snapshot and refuses missing or altered templates", () => {
+  const { store, layout, preferences, theme } = initialPreferences("edition 'A & B' ($demo)");
+  const client = "client-settings.json";
+  assert.deepEqual(json(join(layout.vault, "original", client)), {});
+  assert.equal(json(join(layout.vault, "custom", client)).panelAnimationDurationMs, 200);
+  assert.ok(!existsSync(join(layout.preferences, client)));
   const marker = join(layout.vault, "reglages.json");
   const pending = join(layout.vault, "reglages-en-attente");
   const custom = join(layout.vault, "custom", "settings.json");

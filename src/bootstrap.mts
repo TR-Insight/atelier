@@ -145,6 +145,7 @@ function prepareInstaller(folder: string, npm: string) {
       "materialize.mts",
       "install-kit.mts",
       "preset.mts",
+      "upgrade.mts",
       "install.mts",
     ].map((f) => "src/" + f),
   ];

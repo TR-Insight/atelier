@@ -163,6 +163,27 @@ test("leaves later user choices and unrelated settings in place", () => {
   );
 });
 
+test("applies panel animation only to defaults and restores the official value", () => {
+  const file = "client-settings.json";
+  const custom = { panelAnimationDurationMs: 200 };
+  for (const original of [{}, { panelAnimationDurationMs: 0 }]) {
+    const active = merged(file, { language: "en", ...original }, original, custom);
+    assert.deepEqual(active, { language: "en", ...custom });
+    assert.deepEqual(merged(file, active, custom, original), { language: "en", ...original });
+    assert.deepEqual(merged(file, { panelAnimationDurationMs: 0 }, original, custom), custom);
+    for (const value of [1, 180, 400, 1000, -1, null, false, "0", ""]) {
+      const current = { panelAnimationDurationMs: value };
+      assert.deepEqual(merged(file, current, custom, original), current);
+      assert.deepEqual(merged(file, current, original, custom), current);
+    }
+    const disabled = { panelAnimationDurationMs: 0 };
+    assert.deepEqual(merged(file, disabled, custom, original), disabled);
+    assert.deepEqual(merged(file, {}, custom, original), {});
+    assert.deepEqual(merged("settings.json", original, original, custom), original);
+  }
+  assert.deepEqual(merged(file, custom, custom, custom), custom);
+});
+
 test("recognizes missing modules even after a cascade of unrelated type errors", () => {
   assert.deepEqual(clientCheckFailure("TS2345\nTS2339\ntypescript(TS2307): missing dependency"), {
     reason: "TS2307",

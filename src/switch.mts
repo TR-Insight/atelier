@@ -8,6 +8,7 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  readlinkSync,
   realpathSync,
   renameSync,
   rmdirSync,
@@ -169,7 +170,12 @@ export function recycleWork(root: string, folder: string) {
       verify(dirname(item) === dir && !entry.name.includes(":"), "chemin de travail inattendu");
       if (entry.isSymbolicLink()) {
         verify(
-          relative(folder, dir).split(sep).includes("node_modules"),
+          relative(folder, dir).split(sep).includes("node_modules") ||
+            (relative(folder, dir) ===
+              join("compilation", "AppData", "Local", "pnpm", "store", "v11", "projects") &&
+              /^[0-9a-f]{32}$/.test(entry.name) &&
+              readlinkSync(toNamespacedPath(item)).toLowerCase() ===
+                join(folder, "src").toLowerCase()),
           "lien de travail inattendu",
         );
       } else if (entry.isDirectory()) {
@@ -403,6 +409,7 @@ export const keys: Record<string, string[]> = {
     "confirmQuit",
     "confirmThreadArchive",
     "threadDetailsItems",
+    "panelAnimationDurationMs",
     "composerRichTextEnabled",
     "diffFilesCollapsed",
     "sidebarWorkingShelfEnabled",
@@ -410,6 +417,10 @@ export const keys: Record<string, string[]> = {
     "showSkillsInSlashMenu",
   ],
 };
+export const atelierPanelDuration = 200;
+export function defaultPanelDuration(value: unknown) {
+  return value === undefined || value === 0;
+}
 function assign(target: Settings, source: Settings, k: string) {
   if (Object.hasOwn(source, k)) target[k] = source[k];
   else delete target[k];
@@ -418,6 +429,14 @@ export function merged(file: string, now: Settings, from: Settings, to: Settings
   const result = { ...now };
   for (const k of keys[file]) {
     if (isDeepStrictEqual(from[k], to[k])) continue;
+    if (k === "panelAnimationDurationMs") {
+      const activate =
+        to[k] === atelierPanelDuration && defaultPanelDuration(from[k]) && defaultPanelDuration(now[k]);
+      const restore =
+        from[k] === atelierPanelDuration && now[k] === from[k] && defaultPanelDuration(to[k]);
+      if (activate || restore) assign(result, to, k);
+      continue;
+    }
     if (k === "threadDetailsItems" && now[k] && typeof now[k] === "object") {
       const a = (from[k] ?? {}) as Settings,
         b = (to[k] ?? {}) as Settings;

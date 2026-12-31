@@ -1,8 +1,41 @@
 # Travailler avec Atelier
 
-[Accueil](../README.md) · [Installation](installation.md) · [Raccourcis](#raccourcis-windows) · [Mises à jour](mises-a-jour.md)
+[Accueil](../README.md) · [Installation](installation.md) · [Équipes](equipes.md) · [Contexte](#choisir-le-contexte) · [Quotas](#suivre-les-quotas) · [Raccourcis](#raccourcis-windows) · [Mises à jour](mises-a-jour.md)
 
-## Essai de trois minutes
+## Choisir où travailler
+
+Dans le thème Atelier, clique sur **Nouveau chat** sous **Rechercher**. La page de rédaction s’ouvre directement, sans effacer tes brouillons. Pour démarrer dans le projet courant, fais **Maj + clic** sur **Nouveau chat**.
+
+Choisis **Solo** pour un échange classique ou **Équipe** pour [organiser un débat ou répartir des missions](equipes.md). Tu peux choisir le projet avant ou après le mode. Le passage d’un dossier à un autre conserve ce choix.
+
+Si tu n’as encore aucun projet, choisis **Ajouter un projet** ou **Démarrer sans projet** si T3 le permet. Le raccourci **Ctrl + N** peut aussi te demander de choisir un projet.
+
+La machine, le dossier et les options Git disponibles sont réunis en haut du champ de saisie en verre.
+
+![Les choix de destination dans le champ de saisie du nouveau chat](images/nouveau.webp)
+
+1. Vérifie le nom de la **machine**. Si le projet est disponible sur plusieurs machines, choisis celle qui doit exécuter la tâche avec **Ctrl + Maj + H**.
+2. Clique sur le nom du **projet** près de l’icône de dossier. Sélectionne un projet connu ou choisis **Ajouter un projet** pour indiquer un autre dossier. Pour une question indépendante, **Ctrl + Alt + N** ouvre un brouillon sans projet.
+3. Dans un dépôt Git, vérifie le **mode de travail**. **Local** utilise le dossier actuel sur la machine choisie. Pour essayer une autre piste dans un dossier distinct, choisis un *worktree* si T3 le propose. **Ctrl + Maj + X** affiche les options de l’espace de travail.
+4. Si la **branche Git** est disponible, vérifie-la ou ouvre le sélecteur avec **Ctrl + Maj + G**. Pour un nouveau *worktree*, vérifie la branche de départ.
+
+Sur une petite fenêtre, certaines commandes sont regroupées. Le bouton **+**, le menu de branchement et les autorisations sont du côté gauche de la saisie. À droite, vérifie le modèle, dicte ton message ou envoie-le.
+
+### Après le premier envoi
+
+La saisie passe en bas de la conversation. La machine, le dossier, le mode de travail et la branche rejoignent **Détails du fil**. Clique sur l’icône de liste en haut à droite, juste à gauche du terminal. Les raccourcis de la machine, de l’espace de travail et de la branche y mènent aussi. Les choix verrouillés restent consultables. [Transférer un fil existant](#déléguer-et-changer-de-machine) demande une opération distincte.
+
+Quand la fenêtre rétrécit, le module se superpose à la conversation. La largeur du texte reste la même. Fais défiler le module si son contenu est long, puis ferme-le avec **Échap**. Le bouton à droite du terminal ouvre toujours le grand panneau de travail.
+
+Le menu contextuel des détails permet de choisir les rubriques visibles. Selon le projet, tu peux y ouvrir l’éditeur, retrouver les scripts et consulter les changements. Les tâches, le contexte utilisé, la charge de la machine et les quotas dépendent des informations disponibles.
+
+### Lire une réponse
+
+Clique sur la durée près de l’horloge pour revoir les étapes disponibles. Le temps écoulé indique la durée du travail. Pour savoir si les contrôles ont réussi, consulte les [vérifications](#vérifier-le-résultat).
+
+Sous la réponse, utilise l’icône de copie ou marque-la **utile** ou **peu utile**. Clique sur l’autre pouce pour changer d’avis ou sur le même pour retirer la marque. Ce choix reste sur l’appareil, sans envoi au fournisseur.
+
+## Essayer la reprise entre agents
 
 Ouvre un projet de test et demande à ton agent de lister les étapes pour vérifier une interface, sans modifier de fichier. Quand il répond, choisis **Épingler pour la suite** sur le message à garder. Clique sur **Suite du travail**, l’icône de branchement près du **+** du champ de saisie.
 
@@ -15,9 +48,19 @@ Ouvre un projet de test et demande à ton agent de lister les étapes pour véri
 
 Les options disponibles dépendent des fournisseurs configurés, de l’état du fil et des droits d’accès. Si l’icône est absente, reviens au fil principal, termine la dictée et traite les demandes en attente. Les noms ci-dessous correspondent à l’interface en français.
 
-## Lire les fils par priorité
+## Retrouver une conversation
 
-La barre de gauche regroupe les fils par état. Le filtre près de **Rechercher** permet de revenir au classement par projet.
+Dans le thème Atelier, la barre de navigation flotte à gauche. En haut, le premier bouton masque ou affiche le panneau. Les flèches juste à côté permettent de revenir au fil précédent ou d’avancer dans l’historique de navigation. Les conversations sont triées par **dernière activité** et séparées par jour.
+
+Le bouton **Trier les conversations**, à droite de **Rechercher**, propose **Dernière activité**, **Date de création** et **Nom**. Tu peux inverser l’ordre. Le tri est mémorisé sur cet appareil et les sous-chats restent rattachés à leur parent.
+
+<img src="images/tri.webp" alt="Menu de tri, choix du sens et retour au regroupement" width="430">
+
+Le filtre près de **Rechercher** limite la liste de gauche par projet, par machine ou aux fils **Avec sous-chats**. Pour voir les priorités, active **Grouper par statut** dans ce filtre. Désactive cette option pour revenir aux projets. Le menu de tri propose aussi de retrouver le dernier regroupement.
+
+La [recherche globale](#retrouver-lorigine-dune-décision) du thème Atelier garde accès à tous les projets autorisés, même quand tu filtres la liste.
+
+### Lire les fils par priorité
 
 | Groupe | Comment s’en servir |
 | --- | --- |
@@ -40,11 +83,37 @@ Clique sur **Décisions en attente**. Regroupe les demandes par projet ou agent,
 </tr>
 </table>
 
-Une question simple à choix unique peut être traitée sur place. Si la demande est complexe, sensible, indisponible ou déjà traitée, ouvre le fil pour retrouver son état. Les demandes de sécurité de Windows et les confirmations sensibles de l’application conservent leurs propres contrôles. L’icône de permissions sous le champ indique le mode actif.
+Une question simple à choix unique peut être traitée sur place. Si la demande est complexe, sensible, indisponible ou déjà traitée, ouvre le fil pour retrouver son état. Les demandes de sécurité de Windows et les confirmations sensibles de l’application conservent leurs propres contrôles. L’icône des autorisations, à gauche dans la barre de saisie, indique le mode actif.
+
+## Choisir le contexte
+
+Dans **Solo**, clique sur **Contexte** près du **+**. Sur une fenêtre étroite, cherche l’icône des calques. Le réglage normal du projet reste actif tant que tu ne modifies rien.
+
+| Ce que tu veux faire | Choix | Ce que reçoit l’agent |
+| --- | --- | --- |
+| Alléger les prochains échanges | **Ce fil** | L’historique du fil reste disponible. Tes choix d’outils s’appliquent après la reprise de la session du fournisseur. |
+| Poser une question sur le même projet sans reprendre la conversation | **Un message** | Un fil séparé reçoit le texte que tu as relu. Le dossier et ses instructions restent accessibles, avec demande d’autorisation. |
+| Avoir un avis sur le seul extrait que tu montres | **Vierge** | Un client compatible reçoit le texte visible sans historique du fil, accès au dossier ni outils. |
+
+### Régler les outils
+
+Ouvre **Skills**, **Serveurs MCP** ou **Skills des plugins**. Utilise la recherche et les interrupteurs pour garder par exemple la documentation et couper l’agenda. **Tout couper** désactive les éléments configurables de la vue. **Par défaut** recharge les choix ordinaires du projet. Dans un fil déjà créé, termine par **Appliquer au fil**.
+
+![Le choix des serveurs MCP et les trois modes de contexte](images/contexte.webp)
+
+Si tu es encore dans un brouillon, **Préparer un fil** te permet de relire la saisie avant d’envoyer. Si une réponse est en cours, attends sa fin. Les options dépendent du fournisseur et de la machine. Un bouton grisé ne garantit aucune désactivation. Certains outils sont imposés par le fournisseur. Les réglages de plugins portent sur leurs skills configurables.
+
+### Poser une question séparée
+
+Dans **Un message**, vérifie le nouveau texte et les réglages, puis clique sur **Envoyer à part** si l’action est disponible. La version d’origine du brouillon, ses pièces jointes et ses références restent dans le premier fil. Si l’envoi n’est pas confirmé, ouvre le nouveau fil avant de réessayer.
+
+Dans **Vierge**, choisis un modèle compatible de Claude Code ou Codex sur cet appareil. **Ajouter** permet de choisir ce que tu inclus, par exemple un extrait ou le texte d’un skill local. Relis le texte et son estimation de taille. **Envoyer le texte** n’autorise pas l’agent à exécuter le skill. Pour approfondir une réponse, joins explicitement l’échange précédent. Sans cet ajout, chaque question repart de zéro.
+
+Le fournisseur reçoit les extraits choisis et peut les traiter en ligne. L’estimation ne mesure pas tous les frais du fournisseur. Changer les outils ne supprime pas les informations déjà transmises. [Comprendre ce qui reste local](confidentialite.md).
 
 ## Choisir comment intervenir
 
-En thème sombre, le champ de saisie flotte au-dessus du fil. Quand tu remontes la conversation, le verre déforme les bords du contenu qui défile derrière et adoucit le centre. La dernière réponse reste entièrement lisible au-dessus du champ. En couleurs forcées ou si le navigateur signale une préférence pour moins de transparence, la surface redevient opaque.
+Dans le thème sombre Atelier, le champ de saisie flotte au-dessus du fil. Quand tu remontes la conversation, le verre déforme les bords du contenu qui défile derrière et adoucit le centre. La dernière réponse reste entièrement lisible au-dessus du champ. En couleurs forcées ou si le navigateur signale une préférence pour moins de transparence, la surface redevient opaque.
 
 | Ton intention | Action |
 | --- | --- |
@@ -58,23 +127,27 @@ Une branche de conversation peut partager le même dossier de travail. Utilise d
 
 ### Changer de modèle ou d’agent
 
-**Dans le même fil**, clique sur le modèle près de la saisie ou utilise **Ctrl + Maj + M**. Tape une partie de son nom pour filtrer la liste. La coche indique le modèle actif.
+Dans le même fil, clique sur le modèle à droite de la saisie. Si plusieurs niveaux de raisonnement sont proposés, fais glisser le curseur. L’intitulé suit le mouvement et le choix s’applique quand tu relâches. Pour annuler le geste en cours, appuie sur **Échap**. Au clavier, **Ctrl + Maj + E** mène à l’effort, puis **←** et **→** changent de niveau.
 
-Le niveau d’effort apparaît à droite de la recherche quand le modèle le propose. Clique dessus pour le modifier sans changer de modèle. Quand tu choisis un autre modèle avec des niveaux de raisonnement, ses réglages se déplient à droite. Sur un écran étroit, ils prennent la place de la liste. La flèche de retour te ramène à ta recherche.
+Déplie le nom du modèle dans le menu ou fais-le glisser vers le haut si la liste s’ouvre au-dessus. **Ctrl + Maj + M** accède directement au catalogue. Tape quelques lettres, utilise **↑** ou **↓** et valide avec **Entrée**. La coche indique le modèle actif. Le menu revient à ses réglages quand il en propose.
 
-![Choix du modèle et réglage de l’effort dans T3 Code](images/modeles.png)
+![Catalogue des modèles et curseur du niveau d’effort](images/modeles.png)
 
-Au clavier, **→** en fin de saisie sélectionne le modèle surligné et ouvre ses niveaux. Utilise **↑** et **↓** pour te déplacer, **Entrée** pour choisir, **←** pour revenir et **Échap** pour fermer. **Ctrl + Maj + E** donne accès directement à l’effort. Les autres réglages, comme la taille du contexte, dépendent du fournisseur.
+[Voir le sélecteur en vidéo](https://github.com/TR-Insight/atelier/releases/download/v1.1.0/Atelier-modeles.mp4)
 
-Avant d’envoyer ton message, ouvre **Autorisations** pour vérifier le mode actif et son périmètre.
+Sur un sélecteur repliable, **Échap** replie le catalogue puis ferme le menu. Le catalogue apparaît directement si le modèle n’a aucun réglage disponible. Les niveaux de réflexion, la taille du contexte et les autres options dépendent du fournisseur.
 
-**Pour contrôler le passage de contexte**, ouvre **Continuer avec un autre agent**. Choisis le destinataire et précise la prochaine demande. Les coches indiquent les rubriques incluses. Désactive celles qui ne servent plus, puis clique sur **Relire et modifier** pour corriger les extraits. En cas d’oubli, **Rétablir les extraits d’origine** puis **Récupérer mes modifications** permettent de revenir sur le dernier changement.
+Avant l’envoi, vérifie le mode d’accès avec le bouclier à gauche du modèle ou **Ctrl + Maj + A**.
+
+### Transmettre seulement les extraits choisis
+
+Dans **Suite du travail**, ouvre **Continuer avec un autre agent**. Choisis le destinataire et précise la prochaine demande. Les coches indiquent les rubriques incluses. Désactive celles qui ne servent plus, puis clique sur **Relire et modifier** pour corriger les extraits. En cas d’oubli, **Rétablir les extraits d’origine** puis **Récupérer mes modifications** permettent de revenir sur le dernier changement.
 
 **Échap** met la reprise de côté. Rouvre la même action dans ce fil pour retrouver ta saisie tant que la demande et les épingles restent identiques. **Annuler** l’efface. Cette pause est temporaire. Elle ne survit pas à un rechargement et ne conserve pas les reprises trop longues ou signalées comme sensibles.
 
 L’estimation indique la taille du texte préparé. **Créer le brouillon** ouvre un nouveau fil dans le même espace de travail. Rien n’est envoyé automatiquement.
 
-[Voir la démonstration de 18 s](https://github.com/TR-Insight/atelier/releases/download/v1.0.0/Atelier-reprise.mp4)
+[Voir la reprise en vidéo](https://github.com/TR-Insight/atelier/releases/download/v1.1.0/Atelier-reprise.mp4)
 
 ![Extraits de contexte et modèle de destination](images/reprise.png)
 
@@ -84,18 +157,45 @@ Ce brouillon reprend le texte affiché. Il peut inclure les messages épinglés,
 
 ## Retrouver l’origine d’une décision
 
-Utilise **Rechercher** dans la barre de gauche, saisis un terme, puis ouvre **Messages et fichiers**. Pour les messages, utilise un mot d’au moins trois lettres. Pour les fichiers, choisis un nom ou un chemin relatif. Tu peux modifier la requête en haut de l’historique puis appuyer sur **Entrée** ou cliquer sur **Rechercher**. La recherche de la barre latérale reste disponible. Le compteur indique le nombre de résultats affichés parmi ceux reçus.
+Dans le thème Atelier, clique sur **Rechercher** dans la barre de gauche. La fenêtre présente les conversations et les recherches récentes. Commence à saisir un terme. Les résultats s’affichent progressivement dans cette fenêtre, sans remplacer la liste de gauche. La recherche couvre tous les projets accessibles des machines connectées, y compris les archives et les projets masqués par un filtre.
 
-- **Messages** retrouve les passages des conversations accessibles. Le terme recherché est surligné. Déplie un résultat pour relire la demande et la réponse, puis choisis **Ouvrir dans le fil** si le message est identifié.
-- **Fichiers modifiés** parcourt les changements enregistrés par T3. Recherche un chemin ou un nom et ouvre le changement associé. La recherche examine 16 fils à la fois. Clique sur **Continuer** pour parcourir le lot suivant. Tu peux interrompre la recherche.
+![Fenêtre de recherche dans les conversations](images/recherche.webp)
 
-Un fil peut n’afficher que sa meilleure correspondance. Les résultats dépendent de l’historique chargé, des environnements connectés et des changements enregistrés. Pour retrouver une décision, vérifie le passage dans son contexte.
+Pour retrouver un [débat ou une mission](equipes.md), tape le sujet, le rôle ou le nom du projet. Avec un mot de trois caractères ou plus, **Messages** retrouve aussi les réponses terminées qui existent seulement dans l’historique d’équipe de cet appareil. Ouvre le résultat pour retrouver l’intervention dans la vue d’ensemble. Les réponses déjà liées à une conversation T3 restent accessibles dans leur fil.
+
+### Préciser la recherche
+
+- **Tout** réunit les résultats sur une seule ligne par fil. Tu peux aussi saisir le nom d’un projet ou d’une machine.
+- **Titres et branches** cible le nom du fil ou sa branche Git.
+- **Messages** cherche dès qu’un mot contient au moins **3 caractères**. Le résultat montre un passage par fil. Les mots trouvés sont surlignés.
+- **Fichiers** cherche dès **2 caractères** dans les noms et chemins des fichiers modifiés que T3 a enregistrés. Plusieurs changements du même fil peuvent apparaître. Le contenu des fichiers et des pièces jointes reste hors de la recherche.
+
+### Lire avant d’ouvrir
+
+1. Utilise **↑** et **↓** pour sélectionner un résultat. Fais défiler la liste pour en afficher davantage.
+2. Appuie sur **Ctrl + Entrée** ou clique sur **Aperçu**. Selon le résultat, tu peux relire la demande, la réponse et les changements associés quand T3 les fournit. **Échap** revient aux résultats.
+3. Appuie sur **Entrée** pour ouvrir le fil, le passage identifié ou le premier changement correspondant. Pour une archive, **Entrée** affiche son aperçu en lecture seule. **Échap** depuis les résultats ferme la fenêtre.
+
+Pour retrouver d’autres passages dans le fil ouvert, utilise **Ctrl + F** si T3 le permet. Quand la réserve est ouverte, ce raccourci filtre ses brouillons.
+
+### Si un résultat manque
+
+T3 retient les 200 premiers caractères et renvoie jusqu’à 50 résultats par machine pour les messages indexés. Atelier consulte les archives séparément. L’historique accessible et les listes de fichiers peuvent être incomplets. Précise le terme recherché et vérifie le passage dans son contexte.
+
+Quand les boutons apparaissent, **Pause** suspend l’examen des changements et des fils non indexés. **Reprendre** le poursuit. En cas de **Résultats partiels**, vérifie les connexions et utilise **Réessayer** si le bouton est disponible.
+
+### Avec un autre thème
+
+Utilise le champ de la barre latérale. Dès deux caractères, ouvre **Messages et fichiers**. Modifie la recherche dans l’historique, puis appuie sur **Entrée** ou clique sur **Rechercher**. Le compteur indique le nombre de résultats affichés parmi ceux reçus.
+
+- Dans **Messages**, saisis un mot d’au moins trois caractères. Déplie un résultat pour relire l’échange et choisis **Ouvrir dans le fil** si le passage est identifié.
+- Dans **Fichiers modifiés**, saisis un nom ou un chemin relatif pour ouvrir le changement associé. La recherche examine 16 fils à la fois. Tu peux l’interrompre ou choisir **Continuer** pour parcourir le lot suivant.
 
 ![Résultat de recherche dans le fil avec la question et la réponse](images/historique.png)
 
 ## Vérifier le résultat
 
-En haut à droite du fil, clique sur l’icône de liste **Détails du fil** (*Toggle thread details*), juste à gauche du terminal. Dans ce petit module, **Vérifications** rapproche les commandes observées de leur résultat et permet de parcourir les tentatives. Trois échecs répétés d’une même commande peuvent faire apparaître une suggestion de second avis. Le module peut aussi signaler que deux fils actifs du même espace ont touché le même fichier pendant une période commune.
+Dans **Détails du fil**, la rubrique **Vérifications** rapproche les commandes observées de leur résultat et permet de parcourir les tentatives. Trois échecs répétés d’une même commande peuvent faire apparaître une suggestion de second avis. Le module peut aussi signaler que deux fils actifs du même espace ont touché le même fichier pendant une période commune.
 
 **Un code de sortie nul confirme la fin de la commande.** Relis les assertions, le diff et le parcours utilisateur avant de conclure. Un test non communiqué à T3 ne peut pas être détecté. L’alerte de chevauchement porte sur des changements déjà observés et ne verrouille aucun fichier.
 
@@ -106,13 +206,13 @@ En haut à droite du fil, clique sur l’icône de liste **Détails du fil** (*T
 
 ## Garder une consigne
 
-**Pour plus tard**, appuie sur **Ctrl + S**. Si le champ est vide, le raccourci restaure directement l’unique entrée prête ou ouvre la réserve. Quand elle contient plusieurs éléments, **Ctrl + F** filtre les textes et les noms de fichier, même sans les accents. Utilise les flèches puis **Entrée** pour restaurer. **Échap** efface le filtre, puis ferme la réserve. La suppression d’une entrée peut être annulée pendant dix secondes.
+Pour garder une consigne pour plus tard, appuie sur **Ctrl + S**. Si le champ est vide, le raccourci restaure directement l’unique entrée prête ou ouvre la réserve. Quand elle contient plusieurs éléments, **Ctrl + F** filtre les textes et les noms de fichier, même sans les accents. Utilise les flèches puis **Entrée** pour restaurer. **Échap** efface le filtre, puis ferme la réserve. La suppression d’une entrée peut être annulée pendant dix secondes.
 
 Si deux pièces jointes de même nom, type et taille ne peuvent pas être distinguées, la restauration s’arrête. Le brouillon et la réserve restent intacts. Restaure l’entrée dans un brouillon vide pour comparer les versions. La même protection s’applique si les pièces jointes dépassent la capacité restante ou si un fichier ne peut pas être vérifié.
 
 ![Réserve de brouillons filtrée avec le mot « mobile »](images/reserve.png)
 
-**Pour chaque mois**, ouvre **Procédures du projet** et prépare une consigne à partir du texte saisi ou des extraits épinglés. Le texte saisi a priorité. Pour partir des épingles, laisse le champ vide avant d’ouvrir **Procédures du projet**. Nomme les parties variables entre doubles accolades.
+Pour une vérification mensuelle, ouvre **Procédures du projet** et prépare une consigne à partir du texte saisi ou des extraits épinglés. Le texte saisi a priorité. Pour partir des épingles, laisse le champ vide avant d’ouvrir **Procédures du projet**. Nomme les parties variables entre doubles accolades.
 
 > Vérifie le planning de {{mois}} sur les écrans de 360 et 1280 px. Garde le jour sélectionné quand la semaine change de mois. Indique les parcours que tu n’as pas pu essayer.
 
@@ -130,6 +230,14 @@ Pour une machine distante, précise aussi la destination et le modèle. Adapte l
 
 La commande reste manuelle. Vérifie l’agent et la machine indiqués sur le fil créé.
 
+### Ouvrir les sous-chats depuis une réponse
+
+Quand T3 peut relier la création d’un sous-chat à une réponse, une ligne donne accès à son fil. Clique sur le nom de l’agent pour l’ouvrir. Le fournisseur et le modèle apparaissent quand ils sont connus. Si cet agent a lui-même lancé des sous-chats, clique sur le compteur pour en déplier la liste et ouvrir la conversation de ton choix.
+
+Le compteur indique des **réponses** si le dernier message visible de chaque sous-chat direct est une réponse de l’agent. Sinon, il indique des **conversations**. Vérifie le contenu de chaque fil pour connaître le résultat.
+
+### Parcourir une branche dans la barre de gauche
+
 Le nombre à côté du titre indique les **enfants directs**. Si trois agents créent chacun trois sous-chats, tu verras **3** sur le fil principal et **3** sur chaque agent. Survole le compteur pour parcourir les douze descendants et leurs statuts.
 
 Dans les fils clos, **Afficher plus** ajoute des conversations principales. Une famille apparaît en entier dès que son parent est chargé. Atelier n’impose aucune limite de nombre ou de profondeur aux sous-chats transmis par T3. Après plusieurs niveaux, les traits de liaison cessent de se décaler pour que les titres restent lisibles.
@@ -140,7 +248,9 @@ Dans les fils clos, **Afficher plus** ajoute des conversations principales. Une 
 
 ![Survol d’une branche repliée avec les résultats de trois sous-chats](images/sous-chats.png)
 
-À la réouverture, Atelier retrouve les branches repliées et déplie le chemin nécessaire pour retrouver la conversation active. Tu peux ensuite le replier. Les fils archivés restent dans les archives.
+À la réouverture, Atelier retrouve les branches repliées et déplie le chemin nécessaire pour retrouver la conversation active. Tu peux ensuite le replier. Les fils archivés restent dans les archives. Dans le thème Atelier, tu peux aussi les consulter en lecture seule depuis la [recherche globale](#retrouver-lorigine-dune-décision).
+
+### Transférer un fil existant
 
 Dans les réglages des environnements, associe uniquement des machines de confiance. Ton accès personnel à un environnement et l’accès de ses agents à une seconde machine se règlent séparément. La liaison des agents est directionnelle. Pour travailler dans les deux sens, vérifie chaque direction.
 
@@ -148,11 +258,48 @@ Dans les réglages des environnements, associe uniquement des machines de confia
 
 Après un transfert, l’ancien fil devient consultable en lecture seule. La suite reçoit les messages récents et les fichiers transférables, y compris les changements en cours. Les fichiers ignorés par Git restent sur la machine de départ. Relis le détail de la copie avant d’accepter. Les sous-agents restent sur la machine source. Les rapports déjà inclus dans les messages transférés restent lisibles.
 
-## Dicter et suivre l’usage
+## Travailler dans les onglets
+
+Utilise le bouton du panneau droit, près du terminal, pour ouvrir **Onglets**. Le **+** du panneau regroupe les vues disponibles pour le projet. Garde une réponse d’agent à côté du fil principal, consulte les **Fichiers**, puis ouvre **Diff** pour examiner les changements. L’icône d’agrandissement donne plus de place à l’onglet actif.
+
+![Un sous-chat ouvert à côté du fil principal, avec sa propre zone de réponse](images/onglets.webp)
+
+**Détails du fil** reste un petit module indépendant. Il donne accès aux informations du projet et aux vérifications sans réduire la largeur des messages.
+
+### Montrer ce que tu veux modifier
+
+- Pour comparer deux phrases, sélectionne les passages d’une réponse et cite-les dans le brouillon. Ajoute un commentaire à chaque citation pour indiquer ce que tu gardes.
+- Pour montrer un problème dans l’application, ouvre son aperçu intégré et choisis **Annoter l’aperçu**. Désigne l’élément ou la zone qui t’intéresse. Vérifie la capture et les informations jointes avant l’envoi.
+- Pour joindre une référence, fais-la glisser vers la saisie quand la source le permet. Clique sur la référence pour vérifier le bon emplacement. Retire-la avant d’envoyer si elle contient des informations privées.
+
+## Suivre les quotas
+
+Ouvre **Utilisation** avec **Ctrl + U**. Filtre par machine et par fournisseur. Dans **Limites**, choisis **Simple** pour lire le quota restant. Clique sur la portion d’un compte pour connaître son prochain renouvellement. Avec plusieurs comptes, le total affiché et le niveau du compte en cours peuvent différer.
+
+![Deux comptes fictifs d’un même fournisseur, avec la projection de la semaine](images/quotas.webp)
+
+Dans **Détaillée**, choisis une période et un compte. Le trait en pointillés estime le quota restant avant la réinitialisation. Dans **Projection**, compare le rythme actuel avec un rythme doublé, réduit de moitié ou en pause. L’essai ne modifie ni ton abonnement ni la vitesse des agents.
+
+La projection s’appuie sur les relevés disponibles. Un relevé manquant, trop ancien ou pris trop tôt peut empêcher le calcul. Les coûts affichés sont des estimations. Les fournisseurs ne communiquent pas tous leurs quotas. Si le client propose de lire l’historique de tes outils locaux, choisis les sources que tu acceptes de consulter.
+
+## Régler l’apparence
+
+Dans **Paramètres**, ouvre **Apparence**. Tu peux conserver le thème Atelier sombre et changer un détail à la fois.
+
+- **Style des pages** permet de choisir **Arrondi** ou **Bord à bord**. Sur un grand écran, le premier ajoute un léger retrait.
+- **Fond de la conversation** propose **Uni** ou **Planète**. L’horizon disparaît en contraste élevé. **Tramage** ajoute des points sur les barres d’utilisation et pendant le chargement des images.
+- **Barre de navigation** permet de garder les raccourcis en bas ou dans une colonne à part. Tu peux aussi choisir les entrées visibles.
+- Cherche **Repères d’activité** et **Regrouper les étapes** dans les paramètres si tu veux modifier la façon dont les actions de l’agent apparaissent pendant et après son travail.
+
+![Réglages du style des pages et de la conversation](images/apparence.webp)
+
+L’activité GitHub est facultative. Recherche **Afficher l’activité GitHub** et active l’option si tu souhaites voir tes contributions sous les conversations. Cette vue nécessite GitHub CLI connecté sur cet ordinateur. [En savoir plus sur les données consultées](confidentialite.md).
+
+## Dicter un message
 
 Dans les réglages de la voix, choisis **TinyASR** et la langue **français** (*French* dans l’interface anglaise). Attends la fin du téléchargement puis autorise le microphone si tu veux t’en servir. Appuie sur **Ctrl + Maj + D** pour démarrer ou terminer. Les mots provisoires restent en italique jusqu’à leur validation. Tu peux corriger le texte avant l’envoi.
 
-Le module **Détails du fil** affiche les tâches, la charge de la machine, le contexte et les quotas que le fournisseur partage. Sur une fenêtre étroite, il s’ouvre sous le bouton et **Échap** le referme. Le bouton de droite conserve le grand panneau de travail. Le menu contextuel permet de choisir les rubriques visibles. Les chiffres disponibles dépendent de l’agent et de l’abonnement.
+Pour comparer les modèles de transcription, consulte la précision, la vitesse mesurée sur la machine de référence et la taille du téléchargement. Utilise le micro du modèle disponible pour lire une phrase de test et vérifier la transcription dans les réglages. La vitesse réelle dépend du matériel. Pendant la dictée d’un message, à partir de dix secondes d’enregistrement, une confirmation s’affiche avant d’abandonner la prise.
 
 ## Raccourcis Windows
 
@@ -160,16 +307,23 @@ Ces raccourcis s’utilisent dans le chat, hors terminal. Une personnalisation l
 
 | Touches | Action |
 | --- | --- |
-| Ctrl + N | Nouveau brouillon |
+| Ctrl + N | Nouveau brouillon, avec choix du projet si nécessaire |
+| Ctrl + Maj + N | Nouveau brouillon dans le projet courant, comme **Maj + clic** sur **Nouveau chat** |
 | Ctrl + Alt + N | Nouveau brouillon sans projet |
 | Ctrl + S | Mettre le texte en réserve ou le récupérer si le champ est vide |
-| Ctrl + F | Filtrer une réserve ouverte |
-| Ctrl + Entrée | Action alternative pendant un tour. Dans un nouveau brouillon, envoie en arrière-plan. Dans un fil existant au repos, envoie et passe au fil suivant |
+| Ctrl + F | Chercher dans le fil ouvert si disponible, ou filtrer la réserve quand elle est ouverte |
+| ↑ ou ↓, puis Entrée | Dans la recherche globale, sélectionner puis ouvrir un résultat |
+| Ctrl + Entrée | Dans les résultats de la recherche globale, afficher un aperçu |
+| Échap | Revenir aux résultats depuis l’aperçu, puis fermer la recherche globale |
+| Ctrl + Entrée | Dans la saisie, action alternative pendant un tour. Dans un nouveau brouillon, envoie en arrière-plan. Dans un fil existant au repos, envoie et passe au fil suivant |
 | Ctrl + Maj + Entrée | Traiter le premier message en file en priorité |
 | Alt + ↑ | Modifier un message en attente |
-| Ctrl + Maj + M | Choisir le modèle |
+| Ctrl + Maj + M | Ouvrir le catalogue des modèles |
 | Ctrl + Maj + ↑ ou ↓ | Changer de fournisseur dans le sélecteur |
-| Ctrl + Maj + H | Choisir la machine avant le premier envoi |
+| Ctrl + Maj + H | Choisir la machine du brouillon ou la retrouver dans les détails du fil |
+| Ctrl + Maj + X | Afficher l’espace de travail et ses choix disponibles |
+| Ctrl + Maj + G | Ouvrir le sélecteur de branche Git |
+| Ctrl + Maj + A | Ouvrir les autorisations |
 | Ctrl + Maj + E | Choisir le niveau de réflexion |
 | Ctrl + Maj + virgule ou point | Diminuer ou augmenter le niveau de réflexion |
 | Ctrl + Maj + D | Démarrer ou arrêter la dictée |

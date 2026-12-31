@@ -3,8 +3,10 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import { dirname, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import {
+  atelierPanelDuration,
   checkPath,
   cloneFile,
+  defaultPanelDuration,
   fileHash,
   json,
   keys,
@@ -125,7 +127,7 @@ function existing(path: string) {
   return existsSync(path) ? json(path) : {};
 }
 function configured(directory: string, client: Settings, server: Settings) {
-  const ui = json(join(directory, "settings", "client-settings.json"));
+  const { panelAnimationDurationMs, ...ui } = json(join(directory, "settings", "client-settings.json"));
   const preset = json(join(directory, "settings", "settings.json"));
   const favorites: Favorite[] = [...((server.favorites ?? client.favorites ?? []) as Favorite[])];
   for (const item of preset.favorites as Favorite[]) {
@@ -143,6 +145,10 @@ function configured(directory: string, client: Settings, server: Settings) {
     "client-settings.json": {
       ...client,
       ...ui,
+      ...(panelAnimationDurationMs === atelierPanelDuration &&
+      defaultPanelDuration(client.panelAnimationDurationMs)
+        ? { panelAnimationDurationMs }
+        : {}),
       confirmQuit: client.confirmQuit ?? ui.confirmQuit,
       confirmThreadArchive: client.confirmThreadArchive ?? ui.confirmThreadArchive,
       threadDetailsItems: {

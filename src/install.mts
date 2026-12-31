@@ -30,6 +30,7 @@ import {
 import { verifyPublisher, versionInfo } from "./win-release.mts";
 import { runtime, commands, binaries, binaryFile } from "./components.mts";
 import { activate, resumeIfNeeded } from "./update.mts";
+import { upgradeIfNeeded } from "./upgrade.mts";
 
 async function setup(store: Store, directory: string) {
   if (existsSync(store.kit)) {
@@ -70,6 +71,7 @@ export async function install(store: Store, directory: string) {
   ensureClosed(layout);
   checkPath(layout.home, join(layout.program, executable));
   verifyPublisher(join(layout.program, executable));
+  if (await upgradeIfNeeded(store, directory, setup)) return;
   await resumeIfNeeded(store);
   const { version, short } = versionInfo(layout.program);
   verify(

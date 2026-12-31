@@ -121,6 +121,7 @@ export async function prepareUpdate(
   version: string,
   download?: string,
   progress?: (label: string) => void,
+  scratch: Store = store,
 ) {
   verify(releasePattern.test(version), "version stable requise");
   const pending = download ? cachedFile(store, version, download) : undefined;
@@ -168,7 +169,8 @@ export async function prepareUpdate(
       const release: Release = await fetchRelease(version);
       notice.highlights = release.highlights;
       post(store.root, notice);
-      temp = stageNames(store);
+      if (scratch !== store) checkPath(scratch.root, store.root);
+      temp = stageNames(scratch);
       const dir = temp.dir;
       let installer = pending;
       if (!installer) {
@@ -225,15 +227,15 @@ export async function prepareUpdate(
       const origin = fileHash(join(source, "manifest.json"));
       notice.preserved = inventory.files.length;
       phase("build");
-      const env = join(store.root, "compilation");
-      checkPath(store.root, env);
+      const env = join(dir, "compilation");
+      checkPath(scratch.root, env);
       try {
         progress?.("Installation des dépendances du client");
         const next: Record<string, string> = {
           dependances: "Contrôle du code et des types",
           "lint et types": "Compilation de l’interface",
           compilation: "Exécution des tests",
-          tests: "Assemblage et essai de démarrage sur un profil vide",
+          tests: "Assemblage de l’interface et de la fenêtre Windows",
         };
         compileClient(
           repo,
@@ -262,8 +264,11 @@ export async function prepareUpdate(
         stage: resources,
         version,
         commit,
+        progress,
       });
+      progress?.("Essai de démarrage sur un profil vide");
       smoke(windows, resources, dir);
+      progress?.("Vérification du paquet et des réglages");
       const record = snapshotPair(kit, windows, resources, release, {
         commit,
         files: inventory.files.length,
@@ -272,22 +277,27 @@ export async function prepareUpdate(
         adopted: plan.adopted,
       });
       const { vault } = versionLayout(store, version);
-      checkPath(store.root, kit);
+      checkPath(scratch.root, kit);
       verify(
         !existsSync(vault) && realpathSync(kit).toLowerCase() === resolve(kit).toLowerCase(),
         "dossier de version deja present",
       );
+      progress?.("Vérification des archives de restauration");
       renameSync(kit, vault);
       recordOf(store, version);
       updateStatus(store, record, "ready");
       return true;
-    } catch {
+    } catch (error) {
+      if (error instanceof Error && /^T3\/[A-Za-z0-9 -]{1,70}$/.test(error.message))
+        progress?.("Contrôle interrompu · " + error.message.slice(3));
+      else if (error instanceof Error && "code" in error && typeof error.code === "string" && /^(?:E[A-Z_]{1,24}|ERR_[A-Z_]{1,32})$/.test(error.code))
+        progress?.("Contrôle interrompu · " + error.code);
       post(store.root, { ...notice, phase: "failed", reason });
       return false;
     } finally {
       if (temp)
         try {
-          recycleStage(store, temp.name);
+          recycleStage(scratch, temp.name);
         } catch {
           progress?.(
             "Un dossier temporaire reste dans le répertoire de travail. Voir docs/depannage.md.",

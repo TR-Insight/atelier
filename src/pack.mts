@@ -27,6 +27,17 @@ function replaceOnce(text: string, before: string, after: string) {
   assert.equal(text.split(before).length, 2, "Desktop anchor mismatch");
   return text.replace(before, () => after);
 }
+function integrateCaption(bundle:string){
+  const anchors=Array.from(bundle.matchAll(/\.\.\.getWindowTitleBarOptions\(shouldUseDarkColors,\s*environment\.platform\),\s*webPreferences:\s*\{\s*preload:\s*environment\.preloadPath,\s*scrollBounce:\s*true,/gu));
+  verify(anchors.length===1,"fenêtre Windows inconnue");
+  const anchor=anchors[0]![0];
+  const custom='environment.platform === "win32" && !process.argv.includes("--atelier-native-controls")';
+  const next=anchor.replace("webPreferences:", " ...("+custom+"? {titleBarOverlay:false}:{}),webPreferences:").replace("scrollBounce:", " ...("+custom+'? {additionalArguments:["--t3-atelier-frame"]}:{additionalArguments:["--t3-atelier-owner"]}),scrollBounce:');
+  const registration=Array.from(bundle.matchAll(/yield\* rendererHistory\.register\(window\.webContents,\s*\{\s*surface:\s*"main"\s*\}\)/gu));
+  verify(registration.length===1,"enregistrement de fenêtre inconnu");
+  const owner=registration[0]![0];
+  return replaceOnce(replaceOnce(bundle, anchor, next),owner, 'require("./atelier-main.cjs").bindMain(window); '+owner);
+}
 export function integrateUpdater(bundle: string) {
   function one(pattern: RegExp, label: string) {
     const hits = Array.from(bundle.matchAll(pattern));
@@ -98,12 +109,14 @@ export async function packageWindows({
   stage,
   version,
   commit,
+  progress,
 }: {
   repo: string;
   source: string;
   stage: string;
   version: string;
   commit: string;
+  progress?: ((message: string) => void) | undefined;
 }) {
   const fork = join(repo, "melvyn");
   const web = join(repo, "apps", "web", "dist");
@@ -130,19 +143,22 @@ export async function packageWindows({
   const preload = readFileSync(join(fork, "desktop", "preload-subchat.cjs"), "utf8");
   const localProfile =
     "process.env.T3CODE_HOME?.trim() || join(require('node:os').homedir(), '.t3')";
+  progress?.("Intégration des commandes de la fenêtre");
+  const windowMain = readFileSync(join(fork,"desktop","atelier-main.cjs"),"utf8");
+  const windowPreload = readFileSync(join(fork,"desktop","preload-atelier.cjs"),"utf8");
   const edits = new Map(
     [
-      ["update-bridge.cjs", bridge],
+      ["update-bridge.cjs",bridge], ["atelier-main.cjs",windowMain], ["team-read.cjs",readFileSync(join(fork,"desktop","team-read.cjs"),"utf8")], ["team-skill.cjs",readFileSync(join(fork,"desktop","team-skill.cjs"),"utf8")], ["github-activity.cjs", readFileSync(join(fork,"desktop","github-activity.cjs"),"utf8")],
       [
         "boot.cjs",
-        'require("./relations.cjs");\nrequire("./update-bridge.cjs");\n' + text("boot.cjs"),
+        'require("./atelier-main.cjs");\nrequire("./relations.cjs");\nrequire("./update-bridge.cjs");\n' + text("boot.cjs"),
       ],
       ["relations.cjs", replaceOnce(ipc, "process.env.T3CODE_HOME", localProfile)],
       [
         "preload.cjs",
         text("preload.cjs") +
           "\n" +
-          readStatus +
+          windowPreload + "\n" + readStatus +
           "\n" +
           replaceOnce(
             preload,
@@ -154,7 +170,10 @@ export async function packageWindows({
         "main.cjs",
         replaceOnce(
           replaceOnce(
-            integrateUpdater(text("main.cjs")),
+            integrateCaption(integrateUpdater(text("main.cjs"))).replace(
+              "const WINDOWS_TITLEBAR_HEIGHT = 40;",
+              "const WINDOWS_TITLEBAR_HEIGHT = 56;",
+            ),
             "yield* electronApp.setName(`${environment.branding.baseName} ${environment.branding.stageLabel}`);",
             'yield* electronApp.setName("T3 Code");',
           ),
@@ -165,6 +184,7 @@ export async function packageWindows({
     ].map(([name, value]) => [join(desktop, name), Buffer.from(value)] as const),
   );
 
+  progress?.("Vérification des modules");
   for (const [filename, contents] of edits) new Script(contents.toString("utf8"), { filename });
   function bufferFile(path: string, data: Buffer, unpacked: boolean, mode = 0o644): AsarStreamType {
     return {
@@ -231,7 +251,9 @@ export async function packageWindows({
     else
       for (const [path, data] of edits)
         if (!files.includes(path)) streams.push(bufferFile(path, data, false));
+    progress?.("Création de " + name + ".asar");
     await createPackageFromStreams(dest, streams);
+    progress?.("Vérification de " + name + ".asar");
     for (const entry of streams) {
       if (entry.type !== "file") continue;
       const file = statFile(dest, entry.path);
